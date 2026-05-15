@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Strategy {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  campaignName      String
+  targetAudience    String
+  keyMessage        String
+  videoScript       String   @db.Text
+  videoAdPrompt     String   @db.Text
+  brandDescription  String   @db.Text
+  platforms         PlatformStrategy[]
+  video             Video?
+}
+
+model PlatformStrategy {
+  id         String   @id @default(cuid())
+  platform   String
+  caption    String   @db.Text
+  hashtags   String[]
+  strategyId String
+  strategy   Strategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  status      String   // idle, generating, polling, completed, error
+  progress    Int      @default(0)
+  videoUrl    String?
+  error       String?
+  strategyId  String   @unique
+  strategy    Strategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+}
