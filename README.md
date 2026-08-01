@@ -1,5 +1,5 @@
 <div align="center">
-<img width="1200" height="475" alt="SocialPulse" src="profy.png" />
+<img width="1200" height="475" alt="SocialPulse" src="src/profy.png" />
 </div>
 
 # SocialPulse: Strategist & Studio
